@@ -11,3 +11,7 @@ Example: `image: "/people/frank-noe.jpg"`.
 
 If `image` is unset, an elegant initials avatar is shown automatically.
 Use only photos you have the right to use (official profile / with permission).
+
+## Photo sources
+
+- `yu-xie.jpg`: [Yu Xie's official Microsoft Research profile](https://www.microsoft.com/en-us/research/people/yuxie1/), using the [profile portrait](https://www.microsoft.com/en-us/research/wp-content/uploads/2023/12/FC_20210829_0002.jpg).

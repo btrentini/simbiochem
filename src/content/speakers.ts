@@ -14,12 +14,12 @@ export type Speaker = {
 
 export const speakers: Speaker[] = [
   {
-    name: "Frank Noé",
-    affiliation: "Microsoft Research AI for Science · FU Berlin",
+    name: "John Chodera",
+    affiliation: "Sloan Kettering Institute · MSKCC",
     role: "Keynote",
     status: "confirmed",
     blurb:
-      "Frank Noé is a Partner Research Manager at Microsoft Research AI for Science in Berlin, and holds an honorary professorship at Freie Universität Berlin. He co-pioneered Markov state modelling for molecular kinetics, and led the work on Boltzmann Generators, which sample equilibrium states with deep learning. With his team at Microsoft Research he developed BioEmu, a generative model of protein equilibrium ensembles published in Science in 2025. His work sits close to our theme of conformational ensembles, kinetics and rare events.",
+      "John Chodera leads a lab at the Sloan Kettering Institute, part of Memorial Sloan Kettering Cancer Center in New York. His group builds physical models of how small molecules interact with proteins, pairing simulation with robot-driven laboratory experiments. He is a co-developer of the OpenMM simulation framework and a co-founder of the Open Force Field Initiative and the open-science COVID Moonshot. The lab's machine-learned force fields, such as espaloma, and its alchemical free energy methods map onto our themes of learned potentials and free energies.",
   },
   {
     name: "Jack Yang",
@@ -38,13 +38,6 @@ export const speakers: Speaker[] = [
       "Yu-Shan Lin is a computational chemist at Tufts University, where she is Professor of Chemistry and Dean of Academic Affairs for the School of Arts and Sciences. Her group combines molecular dynamics with machine learning to study cyclic peptides, and how modified amino acids shape protein folding. They developed StrEAMM, which predicts the structural ensembles of cyclic peptides from simulation data. That work fits our themes of conformational ensembles and enhanced molecular dynamics.",
   },
   {
-    name: "To be Announced",
-    affiliation: "Speaker announcement to follow",
-    role: "Invited Speaker",
-    status: "tentative",
-    placeholder: true,
-  },
-  {
     name: "Ai Niitsu",
     affiliation: "RIKEN IMS",
     role: "Invited Speaker",
@@ -53,12 +46,12 @@ export const speakers: Speaker[] = [
       "Ai Niitsu leads the Laboratory for Dynamic Biomolecule Design at the RIKEN Center for Integrative Medical Sciences in Yokohama. The lab develops methods for designing peptides and membrane proteins with controllable conformational dynamics, pairing protein design with molecular simulation. That work spans de novo α-helical barrels acting as ion channels, and gREST enhanced-sampling simulations that tell ligand binders from non-binders. It connects to our themes of conformational ensembles and physical alignment.",
   },
   {
-    name: "John Chodera",
-    affiliation: "Sloan Kettering Institute · MSKCC",
+    name: "Yu Xie",
+    affiliation: "Microsoft Research AI for Science",
     role: "Invited Speaker",
     status: "confirmed",
     blurb:
-      "John Chodera leads a lab at the Sloan Kettering Institute, part of Memorial Sloan Kettering Cancer Center in New York. His group builds physical models of how small molecules interact with proteins, pairing simulation with robot-driven laboratory experiments. He is a co-developer of the OpenMM simulation framework and a co-founder of the Open Force Field Initiative and the open-science COVID Moonshot. The lab's machine-learned force fields, such as espaloma, and its alchemical free energy methods map onto our themes of learned potentials and free energies.",
+      "Yu Xie is a Senior Researcher at Microsoft Research AI for Science in Berlin, working on artificial intelligence for computational molecular and materials science.",
   },
 ];
 
@@ -70,9 +63,9 @@ export type Panelist = {
 
 export const panel = {
   title: "Agents & Simulations",
-  moderator: { name: "TBC", affiliation: "Moderator to be confirmed" },
+  moderator: { name: "Pranam Chatterjee", affiliation: "University of Pennsylvania" },
   panelists: [
-    { name: "Frank Noé", affiliation: "MSR AI for Science · FU Berlin" },
+    { name: "John Chodera", affiliation: "Sloan Kettering Institute · MSKCC" },
     { name: "Anthony Costa", affiliation: "NVIDIA — Digital Biology" },
     { name: "Kristine Deibler", affiliation: "Novo Nordisk" },
     { name: "Konstantin Hemker", affiliation: "OpenAI" },
