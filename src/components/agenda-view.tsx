@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 
 import {
   type Agenda,
@@ -9,6 +10,7 @@ import {
 } from "@/content/agenda";
 import { Avatar } from "@/components/avatar";
 import { StatusBadge } from "@/components/status-badge";
+import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 const KIND_CHIP: Record<string, string> = {
@@ -119,6 +121,14 @@ export function AgendaView({ agenda }: { agenda: Agenda }) {
                   <SpotlightList detail={item.detail} />
                 ) : item.detail ? (
                   <p className="mt-1 text-sm whitespace-pre-line text-slate-2">{item.detail}</p>
+                ) : null}
+                {item.id === "social" ? (
+                  <a
+                    href={site.socialEventUrl}
+                    className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-teal-700 underline underline-offset-4 hover:text-teal-800"
+                  >
+                    Sign up for the social event on Luma <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </a>
                 ) : null}
               </div>
             </div>

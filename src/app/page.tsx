@@ -626,8 +626,7 @@ export default async function Home() {
                     <div>
                       <p className="font-semibold text-ink">{site.roomDisplay}</p>
                       <p className="mt-1 text-sm text-slate-2">
-                        NeurIPS 2026 · {site.city}. A sponsor-supported Sydney social event follows
-                        the workshop day.
+                        NeurIPS 2026 · {site.city}.
                       </p>
                       <a
                         href="https://www.google.com/maps/search/?api=1&query=Sydney%2C%20Australia"
@@ -636,6 +635,18 @@ export default async function Home() {
                         className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-teal-700 hover:text-teal-800"
                       >
                         Open in Google Maps <ArrowUpRight className="size-3.5" />
+                      </a>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3 rounded-xl border border-mist bg-white p-5">
+                    <PartyPopper className="mt-0.5 size-5 text-teal-600" aria-hidden="true" />
+                    <div>
+                      <p className="font-semibold text-ink">Sydney social event</p>
+                      <a
+                        href={site.socialEventUrl}
+                        className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-teal-700 underline underline-offset-4 hover:text-teal-800"
+                      >
+                        Sign up for the social event on Luma <ArrowUpRight className="size-3.5" aria-hidden="true" />
                       </a>
                     </div>
                   </div>

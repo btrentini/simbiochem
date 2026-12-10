@@ -132,6 +132,6 @@ export const defaultAgenda: Agenda = {
     },
     { id: "keynote-2", start: "16:15", end: "16:45", title: "Closing keynote · Jack Yang", detail: "", status: "confirmed", kind: "keynote", speaker: "Jack Yang" },
     { id: "closing", start: "16:45", end: "17:00", title: "Best Paper Awards and final remarks", detail: "", status: "confirmed", kind: "ceremony", speaker: "" },
-    { id: "social", start: "18:30", end: "21:00", title: "Optional evening social", detail: "", status: "tentative", kind: "social", speaker: "" },
+    { id: "social", start: "18:00", end: "22:00", title: "Optional evening social", detail: "", status: "confirmed", kind: "social", speaker: "" },
   ],
 };

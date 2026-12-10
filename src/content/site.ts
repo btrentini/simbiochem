@@ -18,6 +18,7 @@ export const site = {
   roomShort: "MR C4.6 & C4.7",
   expectedAttendance: "100–150 researchers",
   website: "https://simbiochem.com",
+  socialEventUrl: "https://luma.com/lxx8jyzl",
   contactEmail: "workshop@simbiochem.com",
   guidingQuestion:
     "How can simulation, generative models, and agentic AI be fused into physics-aligned systems that learn from reality and accelerate biological and chemical discovery?",
