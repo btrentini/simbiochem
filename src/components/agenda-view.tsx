@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Users } from "lucide-react";
 
 import {
   type Agenda,
@@ -26,6 +26,10 @@ const KIND_CHIP: Record<string, string> = {
 
 const LOGISTICS = new Set(["break", "poster", "social"]);
 
+function hasPanelRoster(item: AgendaItem) {
+  return item.kind === "panel" && item.detail.includes("\n");
+}
+
 /**
  * Fixed-width leading slot, so rows stay aligned whether or not they have a
  * face: speakers get a headshot, spotlight rows get the OpenReview mark (that
@@ -46,6 +50,14 @@ function RowMark({ item }: { item: AgendaItem }) {
     );
   }
 
+  if (hasPanelRoster(item)) {
+    return (
+      <div className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-mist bg-paper text-teal-700">
+        <Users className="size-5" aria-hidden="true" />
+      </div>
+    );
+  }
+
   const names = speakerNames(item.speaker);
   if (names.length === 0) {
     return <div className="hidden size-10 shrink-0 sm:block" aria-hidden="true" />;
@@ -53,7 +65,7 @@ function RowMark({ item }: { item: AgendaItem }) {
   if (names.length === 1) {
     return <Avatar name={names[0]} size={40} className="ring-2 ring-white" />;
   }
-  // Panel: overlap the faces so four people still fit the same slot.
+  // Multi-speaker entries without a roster share the leading slot.
   return (
     <div className="flex shrink-0 -space-x-3">
       {names.slice(0, 4).map((name) => (
@@ -63,18 +75,22 @@ function RowMark({ item }: { item: AgendaItem }) {
   );
 }
 
-function SpotlightList({ detail }: { detail: string }) {
-  const talks = detail.split("\n").map((line) => line.trim()).filter(Boolean);
+function AgendaDetailList({ detail, showPortraits }: { detail: string; showPortraits: boolean }) {
+  const lines = detail.split("\n").map((line) => line.trim()).filter(Boolean);
 
   return (
     <ul role="list" className="mt-2 divide-y divide-mist">
-      {talks.map((line, index) => {
-        const talk = /^(.*) — (.+)$/.exec(line);
-        const presenter = talk?.[2];
+      {lines.map((line, index) => {
+        const parts = /^(.*) — (.+)$/.exec(line);
+        const title = parts?.[1] ?? line;
+        const subtitle = parts?.[2];
         return (
-          <li key={`${index}-${line}`} className="py-2.5 first:pt-0 last:pb-0">
-            <p className="text-sm font-medium leading-snug text-ink">{talk?.[1] ?? line}</p>
-            {presenter ? <p className="mt-0.5 text-sm text-slate-2">{presenter}</p> : null}
+          <li key={`${index}-${line}`} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">
+            {showPortraits && parts ? <Avatar name={title.replace(/^Moderated by /, "")} size={32} /> : null}
+            <div className="min-w-0">
+              <p className="text-sm font-medium leading-snug text-ink">{title}</p>
+              {subtitle ? <p className="mt-0.5 text-sm text-slate-2">{subtitle}</p> : null}
+            </div>
           </li>
         );
       })}
@@ -91,7 +107,7 @@ export function AgendaView({ agenda }: { agenda: Agenda }) {
             key={item.id}
             className={cn(
               "flex flex-col gap-3 px-5 py-4 sm:flex-row sm:gap-5",
-              item.kind === "spotlight" ? "sm:items-start" : "sm:items-center",
+              item.kind === "spotlight" || hasPanelRoster(item) ? "sm:items-start" : "sm:items-center",
               i !== 0 && "border-t border-mist",
               LOGISTICS.has(item.kind) && "bg-paper/60",
             )}
@@ -101,7 +117,7 @@ export function AgendaView({ agenda }: { agenda: Agenda }) {
               {item.end ? <span className="text-slate-3"> – {item.end}</span> : null}
             </div>
 
-            <div className={cn("flex min-w-0 flex-1 gap-3.5", item.kind === "spotlight" ? "items-start" : "items-center")}>
+            <div className={cn("flex min-w-0 flex-1 gap-3.5", item.kind === "spotlight" || hasPanelRoster(item) ? "items-start" : "items-center")}>
               <RowMark item={item} />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
@@ -117,8 +133,8 @@ export function AgendaView({ agenda }: { agenda: Agenda }) {
                     </span>
                   ) : null}
                 </div>
-                {item.kind === "spotlight" && item.detail ? (
-                  <SpotlightList detail={item.detail} />
+                {item.detail && (item.kind === "spotlight" || hasPanelRoster(item)) ? (
+                  <AgendaDetailList detail={item.detail} showPortraits={hasPanelRoster(item)} />
                 ) : item.detail ? (
                   <p className="mt-1 text-sm whitespace-pre-line text-slate-2">{item.detail}</p>
                 ) : null}
