@@ -158,7 +158,7 @@ function EditorRow({
           />
           <textarea
             className={fieldClass}
-            rows={item.kind === "spotlight" ? 3 : 1}
+            rows={item.kind === "spotlight" || item.kind === "panel" ? 3 : 1}
             value={item.detail}
             placeholder="Affiliation / notes"
             onChange={(e) => onChange({ ...item, detail: e.target.value })}

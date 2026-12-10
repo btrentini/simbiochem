@@ -61,6 +61,25 @@ function RowMark({ item }: { item: AgendaItem }) {
   );
 }
 
+function SpotlightList({ detail }: { detail: string }) {
+  const talks = detail.split("\n").map((line) => line.trim()).filter(Boolean);
+
+  return (
+    <ul role="list" className="mt-2 divide-y divide-mist">
+      {talks.map((line, index) => {
+        const talk = /^(.*) — (.+)$/.exec(line);
+        const presenter = talk?.[2];
+        return (
+          <li key={`${index}-${line}`} className="py-2.5 first:pt-0 last:pb-0">
+            <p className="text-sm font-medium leading-snug text-ink">{talk?.[1] ?? line}</p>
+            {presenter ? <p className="mt-0.5 text-sm text-slate-2">{presenter}</p> : null}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export function AgendaView({ agenda }: { agenda: Agenda }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-mist bg-white">
@@ -69,7 +88,8 @@ export function AgendaView({ agenda }: { agenda: Agenda }) {
           <li
             key={item.id}
             className={cn(
-              "flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:gap-5",
+              "flex flex-col gap-3 px-5 py-4 sm:flex-row sm:gap-5",
+              item.kind === "spotlight" ? "sm:items-start" : "sm:items-center",
               i !== 0 && "border-t border-mist",
               LOGISTICS.has(item.kind) && "bg-paper/60",
             )}
@@ -79,9 +99,9 @@ export function AgendaView({ agenda }: { agenda: Agenda }) {
               {item.end ? <span className="text-slate-3"> – {item.end}</span> : null}
             </div>
 
-            <div className="flex min-w-0 flex-1 items-center gap-3.5">
+            <div className={cn("flex min-w-0 flex-1 gap-3.5", item.kind === "spotlight" ? "items-start" : "items-center")}>
               <RowMark item={item} />
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="font-semibold text-ink">{item.title}</p>
                   {showsKindChip(item) ? (
@@ -95,7 +115,9 @@ export function AgendaView({ agenda }: { agenda: Agenda }) {
                     </span>
                   ) : null}
                 </div>
-                {item.detail ? (
+                {item.kind === "spotlight" && item.detail ? (
+                  <SpotlightList detail={item.detail} />
+                ) : item.detail ? (
                   <p className="mt-1 text-sm whitespace-pre-line text-slate-2">{item.detail}</p>
                 ) : null}
               </div>

@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { site } from "@/content/site";
+import { panel } from "@/content/speakers";
 
 export const AGENDA_STATUS = ["confirmed", "tentative", "prospective"] as const;
 export const AGENDA_KIND = [
@@ -116,7 +117,19 @@ export const defaultAgenda: Agenda = {
     { id: "break-2", start: "13:30", end: "13:50", title: "Afternoon coffee break and Poster Session II setup", detail: "", status: "confirmed", kind: "break", speaker: "" },
     { id: "poster-2", start: "13:50", end: "15:25", title: "Poster Session II · Viewing", detail: "", status: "confirmed", kind: "poster", speaker: "" },
     { id: "poster-2-close", start: "15:25", end: "15:30", title: "Poster Session II closes · Bioyond showcase", detail: "", status: "confirmed", kind: "poster", speaker: "" },
-    { id: "panel", start: "15:30", end: "16:15", title: "Panel · Agents & Simulations", detail: "John Chodera, Anthony Costa, Kristine Deibler and Masatoshi Uehara. Moderated by Pranam Chatterjee", status: "confirmed", kind: "panel", speaker: "John Chodera · Anthony Costa · Kristine Deibler · Masatoshi Uehara" },
+    {
+      id: "panel",
+      start: "15:30",
+      end: "16:15",
+      title: `Panel · ${panel.title}`,
+      detail: [
+        ...panel.panelists.map(({ name, affiliation }) => `${name} — ${affiliation}`),
+        `Moderated by ${panel.moderator.name} — ${panel.moderator.affiliation}`,
+      ].join("\n"),
+      status: "confirmed",
+      kind: "panel",
+      speaker: panel.panelists.map(({ name }) => name).join(" · "),
+    },
     { id: "keynote-2", start: "16:15", end: "16:45", title: "Closing keynote · Jack Yang", detail: "", status: "confirmed", kind: "keynote", speaker: "Jack Yang" },
     { id: "closing", start: "16:45", end: "17:00", title: "Best Paper Awards and final remarks", detail: "", status: "confirmed", kind: "ceremony", speaker: "" },
     { id: "social", start: "18:30", end: "21:00", title: "Optional evening social", detail: "", status: "tentative", kind: "social", speaker: "" },

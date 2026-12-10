@@ -302,7 +302,7 @@ export default async function Home() {
                     </p>
                   </div>
                   <p className="text-xs text-slate-2">
-                    Moderator: <span className="font-medium text-ink">{panel.moderator.name}</span>
+                    Moderator: <span className="font-medium text-ink">{panel.moderator.name}</span> · {panel.moderator.affiliation}
                   </p>
                 </div>
                 <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

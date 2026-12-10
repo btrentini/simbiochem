@@ -66,7 +66,7 @@ export const panel = {
   moderator: { name: "Pranam Chatterjee", affiliation: "University of Pennsylvania" },
   panelists: [
     { name: "John Chodera", affiliation: "Sloan Kettering Institute · MSKCC" },
-    { name: "Anthony Costa", affiliation: "NVIDIA — Digital Biology" },
+    { name: "Anthony Costa", affiliation: "NVIDIA" },
     { name: "Kristine Deibler", affiliation: "Novo Nordisk" },
     { name: "Masatoshi Uehara", affiliation: "OpenAI" },
   ] as Panelist[],
