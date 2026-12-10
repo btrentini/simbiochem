@@ -84,7 +84,7 @@ export const defaultAgenda: Agenda = {
       title: "Spotlights I",
       detail: [
         "Cross-taxon Coarse-Grained IDP Simulations Enable Architecture-Independent Generalization — Juan Velasquez",
-        "Designing Ligated Nanoclusters with Flow Matching and Natural Language — Marvin Alberts",
+        "Towards a General-Purpose Model for the Chemistry Discovery Workflow — Marvin Alberts",
         "High Accuracy Protein Structural Ensemble Prediction with Generative Flow Models — Yogesh Verma",
       ].join("\n"),
       status: "confirmed",
@@ -105,7 +105,7 @@ export const defaultAgenda: Agenda = {
       title: "Spotlights II",
       detail: [
         "PhysECD: A Physics-Constrained E(3)-Equivariant Framework for Electronic Circular Dichroism Spectrum Prediction — Yi Jiang",
-        "Towards a General-Purpose Model for the Chemistry Discovery Workflow — Marvin Alberts",
+        "Designing Ligated Nanoclusters with Flow Matching and Natural Language — Marvin Alberts",
         "All-Atom GPCR-Ligand Dynamics Simulation via a Residual Isometric Latent Flow Model — Jiying Zhang",
       ].join("\n"),
       status: "confirmed",
