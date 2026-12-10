@@ -96,7 +96,7 @@ export const defaultAgenda: Agenda = {
     { id: "invited-2", start: "10:15", end: "10:30", title: "Invited talk · Ai Niitsu", detail: "", status: "confirmed", kind: "invited", speaker: "Ai Niitsu" },
     { id: "break-1", start: "10:30", end: "10:45", title: "Morning coffee break", detail: "", status: "confirmed", kind: "break", speaker: "" },
     { id: "poster-1-open", start: "10:45", end: "10:50", title: "Poster Session I opens · Viva Biotech showcase", detail: "", status: "confirmed", kind: "poster", speaker: "" },
-    { id: "poster-1", start: "10:50", end: "12:35", title: "Poster Session I · Viewing and lunch", detail: "", status: "confirmed", kind: "poster", speaker: "" },
+    { id: "poster-1", start: "10:50", end: "12:35", title: "Poster Session I · Viewing", detail: "", status: "confirmed", kind: "poster", speaker: "" },
     { id: "poster-1-close", start: "12:35", end: "12:40", title: "Poster Session I closes · NVIDIA showcase", detail: "", status: "confirmed", kind: "poster", speaker: "" },
     { id: "invited-3", start: "12:40", end: "12:55", title: "Invited talk · Yu Xie, Microsoft Research AI for Science", detail: "", status: "confirmed", kind: "invited", speaker: "Yu Xie" },
     {

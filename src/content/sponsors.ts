@@ -132,7 +132,7 @@ export const sponsorWays: SponsorWay[] = [
   },
   {
     title: "Catering",
-    body: "Coffee, lunch and refreshments across the breaks and both poster sessions — the moments where most of the community actually meets.",
+    body: "Coffee and refreshments across the breaks and both poster sessions — the moments where most of the community actually meets.",
     icon: "Coffee",
   },
   {
@@ -163,7 +163,7 @@ export const sponsorWays: SponsorWay[] = [
 export const sponsorCommunityMessage: string[] = [
   "SIMBIOCHEM is a community-driven workshop, organised by researchers who volunteer their time around their own work. Sponsorship is what makes the day possible — and we think the exchange runs both ways.",
   "The room is small and unusually well selected: people doing some of the strongest work in machine learning for biology and chemistry, who attend and present at NeurIPS, the most respected venue in the field. Sponsoring SIMBIOCHEM puts your organisation in front of exactly that community — a real opportunity to build your brand among researchers who are hard to reach anywhere else, to find collaborators, and to recruit.",
-  "It also supports the science itself: the poster that starts a collaboration, the prize that shifts an early-career trajectory, the conversation over lunch that becomes a paper. Our first edition sent five papers on to Nature Portfolio editors. Those are the conversations your support helps make happen — and they are the ones that can genuinely make things better.",
+  "It also supports the science itself: the poster that starts a collaboration, the prize that shifts an early-career trajectory, the conversation between sessions that becomes a paper. Our first edition sent five papers on to Nature Portfolio editors. Those are the conversations your support helps make happen — and they are the ones that can genuinely make things better.",
 ];
 
 export const sponsorPrinciples =
