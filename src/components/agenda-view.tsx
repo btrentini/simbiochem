@@ -96,7 +96,7 @@ export function AgendaView({ agenda }: { agenda: Agenda }) {
                   ) : null}
                 </div>
                 {item.detail ? (
-                  <p className="mt-1 text-sm text-slate-2">{item.detail}</p>
+                  <p className="mt-1 text-sm whitespace-pre-line text-slate-2">{item.detail}</p>
                 ) : null}
               </div>
             </div>

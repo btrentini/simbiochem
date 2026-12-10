@@ -156,8 +156,9 @@ function EditorRow({
             onChange={(e) => onChange({ ...item, title: e.target.value })}
             aria-label="Title"
           />
-          <input
+          <textarea
             className={fieldClass}
+            rows={item.kind === "spotlight" ? 3 : 1}
             value={item.detail}
             placeholder="Affiliation / notes"
             onChange={(e) => onChange({ ...item, detail: e.target.value })}
