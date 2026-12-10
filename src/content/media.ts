@@ -11,7 +11,7 @@ export const photoByName: Record<string, string> = {
   "Ai Niitsu": "/people/ai-niitsu.jpg",
   "John Chodera": "/people/john-chodera.jpg",
   "Jack Yang": "/people/jack-yang.jpg",
-  "Bruno Trentini": "/people/bruno-trentini.png",
+  "Bruno Trentini": "/people/bruno-trentini-portrait.png",
   "Emine Kucukbenli": "/people/emine-kucukbenli.jpg",
   "Jigyasa Nigam": "/people/jigyasa-nigam.jpg",
   "Max Secor": "/people/max-secor.jpg",
@@ -56,4 +56,6 @@ export const profileByName: Record<string, string> = {
 };
 
 /** object-position overrides for off-centre source photos. */
-export const objectPositionByName: Record<string, string> = {};
+export const objectPositionByName: Record<string, string> = {
+  "Bruno Trentini": "center 15%",
+};
