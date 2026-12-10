@@ -68,6 +68,6 @@ export const panel = {
     { name: "John Chodera", affiliation: "Sloan Kettering Institute · MSKCC" },
     { name: "Anthony Costa", affiliation: "NVIDIA — Digital Biology" },
     { name: "Kristine Deibler", affiliation: "Novo Nordisk" },
-    { name: "Konstantin Hemker", affiliation: "OpenAI" },
+    { name: "Masatoshi Uehara", affiliation: "OpenAI" },
   ] as Panelist[],
 };

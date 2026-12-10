@@ -23,7 +23,7 @@ export const photoByName: Record<string, string> = {
   "Pranam Chatterjee": "/people/pranam-chatterjee.jpg",
   "Tejs Vegge": "/people/tejs-vegge.jpg",
   "Anthony Costa": "/people/anthony-costa.webp",
-  "Konstantin Hemker": "/people/konstantin-hemker.jpg"
+  "Masatoshi Uehara": "/people/masatoshi-uehara.jpg"
 };
 
 export const logoByName: Record<string, string> = {
@@ -52,7 +52,7 @@ export const profileByName: Record<string, string> = {
   "Marwin Segler": "https://www.microsoft.com/en-us/research/people/marwinsegler/",
   "Pranam Chatterjee": "https://directory.engineering.upenn.edu/pranam-chatterjee/",
   "Tejs Vegge": "https://www.dtu.dk/english/person/tejs-vegge?id=5334",
-  "Konstantin Hemker": "https://www.cst.cam.ac.uk/people/kh701"
+  "Masatoshi Uehara": "https://www.masatoshiuehara.com/"
 };
 
 /** object-position overrides for off-centre source photos. */
